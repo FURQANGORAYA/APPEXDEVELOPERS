@@ -1,34 +1,272 @@
+
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-
-  <link rel="icon" href="data:,">
-<meta name="theme-color" content="#102b50"><title>APEXDEVELOPERS | Management System</title>
-<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#102b50">
+<title>APEXDEVELOPERS | Management System</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
+
+<!-- LOGIN SCREEN -->
+
 <div id="loginView" class="login-screen">
-  <div class="login-card"><div class="brand-mark">A</div><h1>APEXDEVELOPERS</h1><p>Multi-Sheet Management System</p>
-    <label>Username<input id="username" autocomplete="username" placeholder="Enter username"></label>
-    <label>PIN<input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Enter PIN"></label>
-    <button id="loginBtn" class="primary wide">Sign in</button><div id="loginMsg" class="message">
-      <button type="button" id="loginSettingsBtn" class="secondary wide">
-  ⚙ Settings
-</button>
-    </div>
-    <small>First setup: configure the Login Apps Script URL in Settings after deploying the scripts.</small>
+
+  <div class="login-card">
+
+    <div class="brand-mark">A</div>
+
+    <h1>APEXDEVELOPERS</h1>
+    <p>Multi-Sheet Management System</p>
+
+    <label>
+      Username
+      <input id="username"
+        autocomplete="username"
+        placeholder="Enter username">
+    </label>
+
+    <label>
+      PIN
+      <input id="pin"
+        type="password"
+        inputmode="numeric"
+        autocomplete="current-password"
+        placeholder="Enter PIN">
+    </label>
+
+    <button id="loginBtn" class="primary wide">
+      Sign in
+    </button>
+
+    <div id="loginMsg" class="message"></div>
+
+    <button type="button"
+      id="loginSettingsBtn"
+      class="secondary wide">
+      ⚙ Settings
+    </button>
+
+    <small>
+      First setup: configure the Login Apps Script URL
+      in Settings after deploying the scripts.
+    </small>
+
   </div>
 </div>
+
+
+<!-- MAIN APPLICATION -->
+
 <div id="appView" class="app hidden">
-  <header class="topbar"><div class="brand"><span class="brand-mark small">A</span><div><b>APEXDEVELOPERS</b><small>Management System</small></div></div><div class="top-actions"><span id="userBadge"></span><button id="logoutBtn" class="ghost">Logout</button></div></header>
-  <aside class="sidebar"><div class="side-caption">WORKSPACE</div><nav id="sheetNav"></nav><div class="side-bottom"><button id="settingsBtn" class="settings-link"><span>⚙</span> Settings</button></div></aside>
+
+  <header class="topbar">
+
+    <div class="brand">
+      <span class="brand-mark small">A</span>
+
+      <div>
+        <b>APEXDEVELOPERS</b>
+        <small>Management System</small>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <span id="userBadge"></span>
+      <button id="logoutBtn" class="ghost">Logout</button>
+    </div>
+
+  </header>
+
+
+  <aside class="sidebar">
+
+    <div class="side-caption">WORKSPACE</div>
+
+    <nav id="sheetNav"></nav>
+
+    <div class="side-bottom">
+      <button id="settingsBtn" class="settings-link">
+        <span>⚙</span> Settings
+      </button>
+    </div>
+
+  </aside>
+
+
   <main class="main">
-    <div class="page-head"><div><div class="eyebrow">DATA WORKSPACE</div><h2 id="pageTitle">SHEET1</h2><p id="pageSubtitle">Enter and manage records</p></div><div class="sync-state" id="syncState">● Local database ready</div></div>
-    <section class="panel"><div class="panel-head"><h3>New Record</h3><span class="muted" id="fieldCount"></span></div><form id="recordForm"><div id="fieldsGrid" class="fields-grid"></div><div class="form-actions"><button type="button" id="clearForm" class="secondary">Clear</button><button type="submit" class="primary" id="saveBtn">Save Record</button></div></form></section>
-    <section class="panel records-panel"><div class="panel-head records-head"><div><h3>Saved Records</h3><p class="muted">Records stored on this device</p></div><div class="record-tools"><input id="searchBox" placeholder="Search first 3 columns…"><label>From <input id="dateFrom" type="date"></label><label>To <input id="dateTo" type="date"></label><button id="downloadBtn" class="secondary">Download</button><button id="uploadBtn" class="primary">Upload Data</button></div></div><div class="table-wrap"><table><thead id="tableHead"></thead><tbody id="tableBody"></tbody></table></div><div class="table-foot" id="recordCount">0 records</div></section>
+
+    <div class="page-head">
+
+      <div>
+        <div class="eyebrow">DATA WORKSPACE</div>
+        <h2 id="pageTitle">SHEET1</h2>
+        <p id="pageSubtitle">Enter and manage records</p>
+      </div>
+
+      <div class="sync-state" id="syncState">
+        ● Local database ready
+      </div>
+
+    </div>
+
+
+    <section class="panel">
+
+      <div class="panel-head">
+        <h3>New Record</h3>
+        <span class="muted" id="fieldCount"></span>
+      </div>
+
+      <form id="recordForm">
+
+        <div id="fieldsGrid" class="fields-grid"></div>
+
+        <div class="form-actions">
+
+          <button type="button" id="clearForm" class="secondary">
+            Clear
+          </button>
+
+          <button type="submit" class="primary" id="saveBtn">
+            Save Record
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+
+    <section class="panel records-panel">
+
+      <div class="panel-head records-head">
+
+        <div>
+          <h3>Saved Records</h3>
+          <p class="muted">Records stored on this device</p>
+        </div>
+
+        <div class="record-tools">
+
+          <input id="searchBox"
+            placeholder="Search first 3 columns…">
+
+          <label>
+            From
+            <input id="dateFrom" type="date">
+          </label>
+
+          <label>
+            To
+            <input id="dateTo" type="date">
+          </label>
+
+          <button id="downloadBtn" class="secondary">
+            Download
+          </button>
+
+          <button id="uploadBtn" class="primary">
+            Upload Data
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="table-wrap">
+
+        <table>
+          <thead id="tableHead"></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+
+      </div>
+
+      <div class="table-foot" id="recordCount">
+        0 records
+      </div>
+
+    </section>
+
   </main>
+
 </div>
-<div id="settingsView" class="settings-overlay hidden"><div class="settings-card"><div class="panel-head"><h2>Settings</h2><button id="closeSettings" class="ghost">✕</button></div><label>Data Apps Script URL<input id="dataUrl" placeholder="https://script.google.com/macros/s/AKfycbxuKeIsFCJNqVPTiuqfP8bQ0ilOgRbnB0sa0NVOJ2XzA-zPePR8df8g6g-R-mwJXiaB/exec"></label><label>Login Apps Script URL<input id="authUrl" placeholder="https://script.google.com/macros/s/.../exec"></label><label>API Secret<input id="apiSecret" type="password" placeholder="Same secret configured in both scripts"></label><div class="settings-actions"><button id="saveSettings" class="primary">Save Settings</button><button id="clearLocal" class="danger">Clear Local Database</button></div><p class="muted">Clearing local data removes records stored on this device only. It does not delete Google Sheets data.</p><div id="settingsMsg" class="message"></div></div></div>
-<div id="toast" class="toast"></div><script src="app.js"></script>
-</body></html>
+
+
+<!-- SETTINGS -->
+
+<div id="settingsView" class="settings-overlay hidden">
+
+  <div class="settings-card">
+
+    <div class="panel-head">
+
+      <h2>Settings</h2>
+
+      <button id="closeSettings" class="ghost">
+        ✕
+      </button>
+
+    </div>
+
+    <label>
+      Data Apps Script URL
+
+      <input id="dataUrl"
+        placeholder="https://script.google.com/macros/s/.../exec">
+    </label>
+
+    <label>
+      Login Apps Script URL
+
+      <input id="authUrl"
+        placeholder="https://script.google.com/macros/s/.../exec">
+    </label>
+
+    <label>
+      API Secret
+
+      <input id="apiSecret"
+        type="password"
+        placeholder="Same secret configured in both scripts">
+    </label>
+
+    <div class="settings-actions">
+
+      <button id="saveSettings" class="primary">
+        Save Settings
+      </button>
+
+      <button id="clearLocal" class="danger">
+        Clear Local Database
+      </button>
+
+    </div>
+
+    <p class="muted">
+      Clearing local data removes records stored on this device only.
+      It does not delete Google Sheets data.
+    </p>
+
+    <div id="settingsMsg" class="message"></div>
+
+  </div>
+
+</div>
+
+
+<!-- NOTIFICATIONS -->
+
+<div id="toast" class="toast"></div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
